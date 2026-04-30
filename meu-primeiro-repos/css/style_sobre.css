@@ -1,0 +1,182 @@
+/* Importando fontes de impacto */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@300;400&display=swap');
+
+:root {
+    --vermelho-gnr: #8b0000;
+    --vermelho-claro: #ff0000;
+    --preto-profundo: #0b0b0b;
+    --cinza-card: #1a1a1a;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--preto-profundo);
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Navbar Padronizada */
+.navbar-link {
+    background-color: var(--vermelho-gnr);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
+.botao-nav {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 10px 25px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.botao-nav:hover {
+    background-color: white;
+    color: var(--vermelho-gnr);
+    transform: scale(1.05);
+}
+
+/* Títulos e Textos */
+h1 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--vermelho-claro);
+    text-align: center;
+    font-size: 4rem;
+    text-transform: uppercase;
+    margin-top: 60px;
+    letter-spacing: 5px;
+    text-shadow: 3px 3px 10px rgba(255, 0, 0, 0.3);
+}
+
+.texto-historia {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+    text-align: center;
+    line-height: 1.8;
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+/* Grid de Membros - O Segredo do Layout */
+.container-sobre {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Card de Membro individual */
+.card-membro {
+    flex: 1 1 300px; /* Cresce e diminui conforme a tela, base de 300px */
+    max-width: 350px;
+    height: 450px;
+    background: var(--cinza-card);
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #333;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Efeito nas fotos (Noir para Colorido) */
+.foto-membro {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(0.7); /* Preto e branco por padrão */
+    transition: all 0.6s ease;
+}
+
+.card-membro:hover .foto-membro {
+    filter: grayscale(0%) brightness(1); /* Ganha cor no hover */
+    transform: scale(1.1); /* Zoom suave */
+}
+
+/* Perfil (Nome e Cargo) */
+.perfil {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    padding: 25px;
+    text-align: center;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+.perfil h3 { 
+    font-family: 'Oswald'; 
+    margin: 0; 
+    font-size: 1.8rem; 
+    text-transform: uppercase;
+}
+
+.perfil p { 
+    color: var(--vermelho-claro); 
+    margin: 5px 0 0 0; 
+    font-weight: bold; 
+    letter-spacing: 2px;
+}
+
+/* Resumo (Aparece ao passar o mouse) */
+.resumo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(139, 0, 0, 0.85); /* Fundo vermelho GNR com transparência */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-sizing: border-box;
+    opacity: 0; /* Invisível por padrão */
+    transition: all 0.4s ease;
+    z-index: 3;
+    text-align: center;
+}
+
+.resumo p {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    transform: translateY(20px); /* Texto começa um pouco abaixo */
+    transition: all 0.4s ease;
+}
+
+.card-membro:hover .resumo {
+    opacity: 1;
+}
+
+.card-membro:hover .resumo p {
+    transform: translateY(0); /* Texto sobe para o centro */
+}
+
+.card-membro:hover {
+    box-shadow: 0 15px 35px rgba(255, 0, 0, 0.4);
+    border-color: var(--vermelho-claro);
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 600px) {
+    h1 { font-size: 2.5rem; }
+    .card-membro { height: 400px; }
+}

@@ -1,0 +1,147 @@
+/* Importando fontes para um visual mais profissional */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@300;400&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0b0b0b; /* Fundo bem escuro */
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar-link {
+    background-color: #8b0000;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.8);
+}
+
+.botao-nav {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 8px 20px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.botao-nav:hover {
+    background-color: white;
+    color: #8b0000;
+}
+
+/* Tipografia */
+h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3rem, 10vw, 5rem); /* Fonte responsiva */
+    text-align: center;
+    color: #ff0000;
+    text-transform: uppercase;
+    margin: 40px 0 10px 0;
+    letter-spacing: 4px;
+    text-shadow: 3px 3px 0px #000;
+}
+
+p {
+    max-width: 800px;
+    margin: 0 auto 30px auto;
+    text-align: center;
+    color: #bbb;
+    padding: 0 20px;
+}
+
+/* CARROSSEL */
+.carousel-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.9);
+    scrollbar-width: none; /* Firefox */
+}
+
+.carousel::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.carousel-item {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    height: 500px; /* Altura fixa para manter o padrão */
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Não deixa a imagem esticar */
+    display: block;
+}
+
+/* Navegação do Carrossel (Bolinhas) */
+.carousel-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.carousel-nav a {
+    width: 12px;
+    height: 12px;
+    background-color: #333;
+    border-radius: 50%;
+    transition: 0.4s;
+    border: 1px solid #555;
+}
+
+.carousel-nav a:hover, 
+.carousel-nav a:focus {
+    background-color: #ff0000;
+    transform: scale(1.3);
+}
+
+/* Botão de Ação */
+.action-area {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.btn-main {
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s;
+    
+}
+
+.btn-main:hover {
+    background-color: #b30000;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    border-top: 1px solid #222;
+}

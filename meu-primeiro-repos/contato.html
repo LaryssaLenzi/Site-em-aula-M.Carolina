@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guns N' Roses - Contato</title>
+    <link rel="icon" href="img/electric-guitar.png">
+    <link rel="stylesheet" href="css/style_contct.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+           <div class="navbar-link">
+               <a href="index.html" class="botao-nav">Início</a>
+               <a href="sobre.html" class="botao-nav">Sobre</a>
+               <a href="contato.html" class="botao-nav">Contato</a>
+               <a href="agenda.html" class="botao-nav">Agenda</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Entre em Contato</h1>
+
+        <form>
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Seu melhor email" required>
+
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem aqui..." required></textarea>
+
+            <button type="submit">Enviar Mensagem</button>
+        </form>
+
+        <div class="info">
+            <p><strong>Email:</strong> contato@exemplo.com</p>
+            <p><strong>Telefone:</strong> (28) 99769-6750</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rock Fan Page - Feito com CSS Moderno</p>
+        <p>&copy; Laryssa Lenzi</p>
+    </footer>
+
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Impede a página de recarregar
+            const btn = e.target.querySelector('button');
+            
+            btn.innerHTML = "🤘 ENVIADO COM SUCESSO!";
+            btn.style.backgroundColor = "#28a745"; // Muda para verde
+            
+            setTimeout(() => {
+                alert("Sua mensagem foi enviada para o backstage!");
+                e.target.reset(); // Limpa o form
+                btn.innerHTML = "Enviar Mensagem";
+                btn.style.backgroundColor = ""; // Volta ao original
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
